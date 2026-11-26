@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cãomarada | Estética, Conforto e Carinho para o seu Pet</title>
+    <meta name="description" content="Cãomarada Pet Shop: Banho relaxante, tosa da raça, tosa higiênica, boutique e ambiente climatizado livre de estresse para o seu melhor amigo.">
+    
+    <!-- Google Fonts: Nunito & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração personalizada do Tailwind para paleta Marrom Claro Degradê -->
+    <script src="js/tailwind.config.js"></script>
+
+</head>
+<body class="antialiased selection:bg-caramel-400 selection:text-white">
+
+    <!-- ==================== 1. CABEÇALHO (HEADER) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-sand-50/90 backdrop-blur-md border-b border-sand-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logotipo Criativo Cãomarada -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-caramel-gradient flex items-center justify-center text-white shadow-md group-hover:rotate-6 transition-transform duration-300">
+                        <!-- SVG Customizado de Patinha + Coração -->
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 13.5C9.5 13.5 7 15.2 7 17.8C7 19.4 8.2 20.5 9.8 20.5C10.7 20.5 11.4 20.1 12 20.1C12.6 20.1 13.3 20.5 14.2 20.5C15.8 20.5 17 19.4 17 17.8C17 15.2 14.5 13.5 12 13.5Z"/>
+                            <ellipse cx="6.2" cy="11.2" rx="2.1" ry="2.8" transform="rotate(-18 6.2 11.2)"/>
+                            <ellipse cx="9.8" cy="7.5" rx="2.1" ry="2.9" transform="rotate(-6 9.8 7.5)"/>
+                            <ellipse cx="14.2" cy="7.5" rx="2.1" ry="2.9" transform="rotate(6 14.2 7.5)"/>
+                            <ellipse cx="17.8" cy="11.2" rx="2.1" ry="2.8" transform="rotate(18 17.8 11.2)"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-espresso-900 leading-none">
+                            Cão<span class="text-caramel-600">marada</span>
+                        </span>
+                        <span class="text-[11px] font-medium tracking-widest uppercase text-caramel-600 mt-0.5">
+                            Pet Care & Spa
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu de Navegação Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#estetica" class="text-sm font-medium text-espresso-800 hover:text-caramel-600 transition-colors">
+                        Estética & Higiene
+                    </a>
+                    <a href="#estrutura" class="text-sm font-medium text-espresso-800 hover:text-caramel-600 transition-colors">
+                        Nossa Estrutura
+                    </a>
+                    <a href="#boutique" class="text-sm font-medium text-espresso-800 hover:text-caramel-600 transition-colors">
+                        Boutique & Bem-Estar
+                    </a>
+                </nav>
+
+                <!-- Botão CTA Header -->
+                <div class="hidden md:flex items-center">
+                    <a href="#agendamento" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-caramel-gradient text-white font-semibold text-sm shadow-md hover:shadow-lg hover:brightness-105 transition-all duration-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        Agendar Horário
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl text-espresso-800 hover:bg-sand-200/60 focus:outline-none transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sand-50 border-b border-sand-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#estetica" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-800 hover:bg-sand-200/70">
+                Estética & Higiene
+            </a>
+            <a href="#estrutura" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-800 hover:bg-sand-200/70">
+                Nossa Estrutura
+            </a>
+            <a href="#boutique" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-800 hover:bg-sand-200/70">
+                Boutique & Bem-Estar
+            </a>
+            <div class="pt-2">
+                <a href="#agendamento" class="mobile-link flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-full bg-caramel-gradient text-white font-semibold text-base shadow-md">
+                    Agendar Horário Agora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (BOAS-VINDAS) ==================== -->
+    <section class="relative pt-28 pb-16 md:pt-36 md:pb-24 bg-warm-gradient overflow-hidden">
+        <!-- Elementos decorativos orgânicos no fundo -->
+        <div class="absolute top-20 right-0 -mr-20 w-96 h-96 rounded-full bg-sand-300/30 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 w-80 h-80 rounded-full bg-caramel-400/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sand-200/80 border border-sand-300 text-caramel-700 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-caramel-600 animate-ping"></span>
+                        Cuidado gentil, ambiente acolhedor e livre de estresse
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-espresso-900 leading-tight">
+                        Onde o seu melhor amigo se sente <span class="text-caramel-600 underline decoration-sand-400 decoration-4 underline-offset-4">em casa.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-espresso-800/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        No <strong>Cãomarada</strong>, cada banho e tosa é uma experiência de carinho e bem-estar. Unimos técnicas especializadas para cada raça, produtos hipoalergênicos e um espaço climatizado pensado para a felicidade do seu pet.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#agendamento" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-caramel-gradient text-white font-semibold text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                            Agendar Banho ou Tosa
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#estetica" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-full bg-white/80 hover:bg-white text-espresso-900 font-semibold text-base border border-sand-300 shadow-sm transition-all duration-300">
+                            Conhecer Serviços
+                        </a>
+                    </div>
+
+                    <!-- Selos de Confiança -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-espresso-800/80 font-medium">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-caramel-500/15 text-caramel-700 flex items-center justify-center">✓</span>
+                            Profissionais Apaixonados
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-caramel-500/15 text-caramel-700 flex items-center justify-center">✓</span>
+                            Produtos 100% Naturais
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna de Imagem de Destaque -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/90 aspect-[4/3] group">
+                        <img 
+                            src="img/cachorro-destaque.jpg" 
+                            alt="Cachorro dourado feliz e bem cuidado em ambiente confortável"
+                            class="w-full h-full object-cover img-zoom"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/40 via-transparent to-transparent"></div>
+                        
+                        <!-- Card Flutuante sobre a imagem -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg flex items-center gap-3.5 border border-sand-200">
+                            <div class="w-12 h-12 rounded-xl bg-sand-200 flex items-center justify-center text-caramel-700 shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-espresso-900 text-sm sm:text-base">Atendimento Individualizado</p>
+                                <p class="text-xs text-espresso-800/75">Sem gaiolas apertadas, com muito afeto e paciência.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SEÇÃO 1: ESTÉTICA E HIGIENE ==================== -->
+    <section id="estetica" class="py-20 md:py-28 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-caramel-600 bg-sand-200/70 px-4 py-1.5 rounded-full">
+                    
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-espresso-900">
+                    Cuidados Completos de Banho e Tosa
+                </h2>
+                <p class="text-espresso-800/80 text-base sm:text-lg">
+                    Utilizamos água na temperatura ideal, toalhas esterilizadas individualmente e cosméticos suaves para deixar a pelagem macia, cheirosa e saudável.
+                </p>
+            </div>
+
+            <!-- Banner Destaque com Imagem de Cachorro Tomando Banho -->
+            <div class="mb-14 rounded-3xl overflow-hidden bg-gradient-to-r from-sand-200/90 via-sand-100 to-sand-200/70 border border-sand-300/70 shadow-sm grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="lg:col-span-5 h-64 sm:h-80 lg:h-full overflow-hidden group">
+                    <img 
+                        src="img/banho-relaxante.jpg" 
+                        alt="Cachorro tomando banho relaxante com espuma"
+                        class="w-full h-full object-cover img-zoom"
+                    >
+                </div>
+                <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-4">
+                    <div class="inline-flex items-center gap-2 text-caramel-700 font-semibold text-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                        Experiência Spa Cãomarada
+                    </div>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-espresso-900">
+                        Banho terapêutico com massagem relaxante
+                    </h3>
+                    <p class="text-espresso-800/80 leading-relaxed">
+                        Nossa sala de banho foi projetada com acústica suave e secadores silenciosos para reduzir a ansiedade. Cada etapa é conduzida no tempo do seu pet, garantindo limpeza profunda sem trauma.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid dos 6 Serviços Detalhados -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Serviço 1: Banho Relaxante -->
+                <div class="bg-white rounded-3xl p-7 border border-sand-200 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sand-100 text-caramel-600 flex items-center justify-center mb-5">
+                            <!-- Ícone Gota / Banho -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3.25C12 3.25 5.5 10.35 5.5 14.75C5.5 18.34 8.41 21.25 12 21.25C15.59 21.25 18.5 18.34 18.5 14.75C18.5 10.35 12 3.25 12 3.25Z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-espresso-900 mb-2">Banho Relaxante</h4>
+                        <p class="text-espresso-800/75 text-sm leading-relaxed">
+                            Banho com água morna controlada, shampoos neutros biodegradáveis, limpeza delicada de ouvidos e escovação completa dos fios.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-semibold text-caramel-700">
+                        <span>Inclui perfume suave</span>
+                        <span>P • M • G</span>
+                    </div>
+                </div>
+
+                <!-- Serviço 2: Tosa Completa -->
+                <div class="bg-white rounded-3xl p-7 border border-sand-200 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sand-100 text-caramel-600 flex items-center justify-center mb-5">
+                            <!-- Ícone Tesoura -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="6" cy="6" r="3" stroke-width="1.8"/>
+                                <circle cx="6" cy="18" r="3" stroke-width="1.8"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-espresso-900 mb-2">Tosa Completa</h4>
+                        <p class="text-espresso-800/75 text-sm leading-relaxed">
+                            Corte geral na máquina ou tesoura para maior frescor e praticidade no dia a dia, ideal para dias quentes e pelagens que embaraçam fácil.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-semibold text-caramel-700">
+                        <span>Máquina ou Tesoura</span>
+                        <span>Banho incluso</span>
+                    </div>
+                </div>
+
+                <!-- Serviço 3: Tosa Higiênica -->
+                <div class="bg-white rounded-3xl p-7 border border-sand-200 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sand-100 text-caramel-600 flex items-center justify-center mb-5">
+                            <!-- Ícone Escudo Higiene -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-espresso-900 mb-2">Tosa Higiênica</h4>
+                        <p class="text-espresso-800/75 text-sm leading-relaxed">
+                            Aparação cuidadosa das patinhas (coxins), região íntima, barriguinha e contorno dos olhos, mantendo a saúde e evitando escorregões em casa.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-semibold text-caramel-700">
+                        <span>Saúde e conforto</span>
+                        <span>Recomendado quinzenalmente</span>
+                    </div>
+                </div>
+
+                <!-- Serviço 4: Tosa da Raça -->
+                <div class="bg-white rounded-3xl p-7 border-2 border-caramel-400/50 shadow-md card-hover flex flex-col justify-between relative">
+                    <span class="absolute top-5 right-5 bg-caramel-gradient text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Especialidade
+                    </span>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sand-200 text-caramel-700 flex items-center justify-center mb-5">
+                            <!-- Ícone Estrela / Padrão da Raça -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-espresso-900 mb-2">Tosa da Raça</h4>
+                        <p class="text-espresso-800/75 text-sm leading-relaxed">
+                            Corte artístico e técnico respeitando fielmente o padrão morfológico de cada raça (Shih-tzu, Spitz Alemão, Poodle, Golden, Maltês, Yorkshire e mais).
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-semibold text-caramel-700">
+                        <span>Acabamento na tesoura</span>
+                        <span>Groomers certificados</span>
+                    </div>
+                </div>
+
+                <!-- Serviço 5: Hidratação de Pelos -->
+                <div class="bg-white rounded-3xl p-7 border border-sand-200 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sand-100 text-caramel-600 flex items-center justify-center mb-5">
+                            <!-- Ícone Brilho / Hidratação -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-espresso-900 mb-2">Hidratação de Pelos</h4>
+                        <p class="text-espresso-800/75 text-sm leading-relaxed">
+                            Máscaras nutritivas com óleo de argan, aveia e queratina vegetal que devolvem o brilho, reduzem a queda e evitam a formação de nós.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-semibold text-caramel-700">
+                        <span>Maciez profunda</span>
+                        <span>Ideal para pelos longos</span>
+                    </div>
+                </div>
+
+                <!-- Serviço 6: Corte de Unhas -->
+                <div class="bg-white rounded-3xl p-7 border border-sand-200 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sand-100 text-caramel-600 flex items-center justify-center mb-5">
+                            <!-- Ícone Patinha / Unhas -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-espresso-900 mb-2">Corte e Lixamento de Unhas</h4>
+                        <p class="text-espresso-800/75 text-sm leading-relaxed">
+                            Aparação segura e lixamento suave das pontas para prevenir arranhões, desconforto ao caminhar e problemas posturais nas patinhas.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sand-100 flex items-center justify-between text-xs font-semibold text-caramel-700">
+                        <span>Rápido e sem dor</span>
+                        <span>Incluso no banho ou avulso</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SEÇÃO 2: ESTRUTURA E CONFORTO DO ESPAÇO ==================== -->
+    <section id="estrutura" class="py-20 md:py-28 bg-soft-brown-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Detalhes da Estrutura -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-caramel-700 bg-white/80 px-4 py-1.5 rounded-full">
+                        
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-espresso-900 leading-tight">
+                        Um espaço pensado para o bem-estar físico e emocional do seu cão
+                    </h2>
+                    <p class="text-espresso-800/85 text-base leading-relaxed">
+                        Sabemos que ir ao pet shop pode gerar ansiedade em alguns pets. Por isso, estruturamos o <strong>Cãomarada</strong> com ambientes amplos, iluminados e aconchegantes.
+                    </p>
+
+                    <!-- Lista de Diferenciais da Estrutura -->
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 bg-white/75 p-4 rounded-2xl border border-sand-300/60">
+                            <div class="w-10 h-10 rounded-xl bg-caramel-gradient text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-espresso-900">Ambiente 100% Climatizado</h4>
+                                <p class="text-sm text-espresso-800/75">Temperatura agradável durante todo o ano e ventilação renovada constantemente.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white/75 p-4 rounded-2xl border border-sand-300/60">
+                            <div class="w-10 h-10 rounded-xl bg-caramel-gradient text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-espresso-900">Área de Descanso Livre de Estresse</h4>
+                                <p class="text-sm text-espresso-800/75">Espaço confortável com caminhas ortopédicas e música ambiente relaxante enquanto aguardam.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white/75 p-4 rounded-2xl border border-sand-300/60">
+                            <div class="w-10 h-10 rounded-xl bg-caramel-gradient text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-espresso-900">Visor Transparente & Monitoramento</h4>
+                                <p class="text-sm text-espresso-800/75">Você pode acompanhar todo o processo de banho e tosa com total transparência e segurança.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Mosaico de Fotos de Cachorros Felizes e Banho -->
+                <div class="lg:col-span-7">
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Foto 1: Cachorro feliz pós-banho -->
+                        <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-white aspect-[4/5] group relative">
+                            <img 
+                                src="img/pet-feliz.jpg" 
+                                alt="Cachorro sorrindo feliz em ambiente aconchegante"
+                                class="w-full h-full object-cover img-zoom"
+                            >
+                            <div class="absolute bottom-3 left-3 bg-espresso-900/70 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full">
+                                Sorriso pós-banho ✨
+                            </div>
+                        </div>
+
+                        <!-- Coluna com 2 fotos empilhadas -->
+                        <div class="space-y-4 sm:space-y-6 flex flex-col justify-between">
+                            <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-white aspect-[4/3] group relative">
+                                <img 
+                                    src="img/conforto-pet.jpg" 
+                                    alt="Cachorro confortável e relaxado"
+                                    class="w-full h-full object-cover img-zoom"
+                                >
+                                <div class="absolute bottom-3 left-3 bg-espresso-900/70 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full">
+                                    Conforto & Carinho
+                                </div>
+                            </div>
+
+                            <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-white aspect-[4/3] group relative">
+                                <img 
+                                    src="img/ambiente-acolhedor.jpg" 
+                                    alt="Cachorro limpinho e bem cuidado"
+                                    class="w-full h-full object-cover img-zoom"
+                                >
+                                <div class="absolute bottom-3 left-3 bg-espresso-900/70 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full">
+                                    Cuidado Individual
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SEÇÃO 3: BOUTIQUE & BEM-ESTAR ==================== -->
+    <section id="boutique" class="py-20 md:py-28 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-caramel-600 bg-sand-200/70 px-4 py-1.5 rounded-full">
+                    
+                </span>
+                <h2 class="font-display font-extrabold text-center text-[clamp(0.65rem,3.2vw,1.75rem)] leading-tight text-espresso-900 px-2 whitespace-nowrap">
+                    Tudo o que seu Cãomarada precisa em um só lugar
+                </h2>
+                <p class="text-espresso-800/80 text-base sm:text-lg">
+                    Além do centro estético, nossa loja conta com uma curadoria especial de nutrição, diversão e acessórios confortáveis.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Item Boutique 1 -->
+                <div class="bg-gradient-to-b from-white to-sand-100/70 rounded-3xl p-6 border border-sand-200 card-hover text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-sand-200/80 text-caramel-700 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-espresso-900 mb-2">Rações Super Premium</h3>
+                    <p class="text-sm text-espresso-800/75 leading-relaxed">
+                        Nutrição balanceada para filhotes, adultos, idosos e dietas especiais sem corantes artificiais.
+                    </p>
+                </div>
+
+                <!-- Item Boutique 2 -->
+                <div class="bg-gradient-to-b from-white to-sand-100/70 rounded-3xl p-6 border border-sand-200 card-hover text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-sand-200/80 text-caramel-700 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-espresso-900 mb-2">Petiscos Naturais</h3>
+                    <p class="text-sm text-espresso-800/75 leading-relaxed">
+                        Biscoitos assados, desidratados 100% carne e mordedores naturais que auxiliam na saúde bucal.
+                    </p>
+                </div>
+
+                <!-- Item Boutique 3 -->
+                <div class="bg-gradient-to-b from-white to-sand-100/70 rounded-3xl p-6 border border-sand-200 card-hover text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-sand-200/80 text-caramel-700 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-espresso-900 mb-2">Brinquedos Interativos</h3>
+                    <p class="text-sm text-espresso-800/75 leading-relaxed">
+                        Pelúcias resistentes, mordedores e brinquedos de enriquecimento ambiental para gastar energia.
+                    </p>
+                </div>
+
+                <!-- Item Boutique 4 -->
+                <div class="bg-gradient-to-b from-white to-sand-100/70 rounded-3xl p-6 border border-sand-200 card-hover text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-sand-200/80 text-caramel-700 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-espresso-900 mb-2">Acessórios & Caminhas</h3>
+                    <p class="text-sm text-espresso-800/75 leading-relaxed">
+                        Peitorais ergonômicos, guias reforçadas, bandanas exclusivas e camas macias laváveis.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CHAMADA FINAL & AGENDAMENTO WHATSAPP ==================== -->
+    <section id="agendamento" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sand-50">
+        <div class="max-w-5xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-caramel-500 via-caramel-600 to-espresso-800 p-8 sm:p-14 text-center text-white shadow-2xl relative overflow-hidden">
+            
+            <!-- Patinhas decorativas sutis no fundo -->
+            <div class="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 -right-10 w-56 h-56 rounded-full bg-sand-300/15 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-sand-100 text-xs font-bold uppercase tracking-widest">
+                    Atendimento Rápido e Personalizado
+                </span>
+
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+                    Pronto para deixar seu Cãomarada ainda mais feliz e cheiroso?
+                </h2>
+
+                <p class="text-sand-100/90 text-base sm:text-lg leading-relaxed">
+                    Clique no botão abaixo para falar diretamente com nossa equipe no WhatsApp. Tire suas dúvidas, consulte valores para a raça do seu pet e reserve o melhor horário!
+                </p>
+
+                <!-- Botão Principal de Agendamento WhatsApp -->
+                <div class="pt-4">
+                    <a 
+                        href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Cãomarada." 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-3.5 px-8 sm:px-10 py-5 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-display font-extrabold text-lg sm:text-xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
+                    >
+                        <!-- Ícone Oficial WhatsApp SVG -->
+                        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        Agendar pelo WhatsApp
+                    </a>
+                </div>
+
+                <p class="text-xs text-sand-200/80 pt-1">
+                    Atendimento de Segunda a Sábado, das 08h30 às 19h00 • Resposta rápida!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. RODAPÉ (FOOTER) ==================== -->
+    <footer class="bg-espresso-900 text-sand-200 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-espresso-800">
+                
+                <!-- Coluna 1: Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-caramel-gradient flex items-center justify-center text-white">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 13.5C9.5 13.5 7 15.2 7 17.8C7 19.4 8.2 20.5 9.8 20.5C10.7 20.5 11.4 20.1 12 20.1C12.6 20.1 13.3 20.5 14.2 20.5C15.8 20.5 17 19.4 17 17.8C17 15.2 14.5 13.5 12 13.5Z"/>
+                                <ellipse cx="6.2" cy="11.2" rx="2.1" ry="2.8" transform="rotate(-18 6.2 11.2)"/>
+                                <ellipse cx="9.8" cy="7.5" rx="2.1" ry="2.9" transform="rotate(-6 9.8 7.5)"/>
+                                <ellipse cx="14.2" cy="7.5" rx="2.1" ry="2.9" transform="rotate(6 14.2 7.5)"/>
+                                <ellipse cx="17.8" cy="11.2" rx="2.1" ry="2.8" transform="rotate(18 17.8 11.2)"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl text-white">
+                            Cão<span class="text-caramel-400">marada</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-sand-300/80 leading-relaxed max-w-xs">
+                        Cuidando do seu pet com amor, respeito e excelência estética. Um ambiente acolhedor onde cada cãozinho é tratado como família.
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Links Rápidos -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-white text-base">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-sand-300/80">
+                        <li><a href="#estetica" class="hover:text-caramel-400 transition-colors">Banho e Tosa da Raça</a></li>
+                        <li><a href="#estrutura" class="hover:text-caramel-400 transition-colors">Nossa Estrutura Climatizada</a></li>
+                        <li><a href="#boutique" class="hover:text-caramel-400 transition-colors">Boutique & Nutrição</a></li>
+                        <li><a href="#agendamento" class="hover:text-caramel-400 transition-colors">Agendamento Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Endereço e Horários -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-white text-base">Onde Estamos</h4>
+                    <ul class="space-y-2.5 text-sm text-sand-300/80">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-caramel-400 mt-0.5">📍</span>
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20das%20Ac%C3%A1cias%2C%20420%20-%20Jardim%20PetFriendly%2C%20S%C3%A3o%20Paulo%20-%20SP"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Ver rota para o estabelecimento no Google Maps"
+                                class="transition-colors hover:text-white hover:underline"
+                            >Rua das Acácias, 420 - Jardim PetFriendly, São Paulo - SP</a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-caramel-400 mt-0.5">🕒</span>
+                            <span>Seg a Sáb: 08h30 às 19h00</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-caramel-400 mt-0.5">📱</span>
+                            <span>(11) 99999-9999 (WhatsApp)</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-sand-300/60">
+                <p>&copy; <span id="current-year"></span> Cãomarada Pet Shop. Todos os direitos reservados.</p>
+                <p>Feito com carinho para você e seu melhor amigo 🐾</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <a 
+        href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20no%20Cãomarada." 
+        target="_blank" 
+        rel="noopener noreferrer"
+        aria-label="Agendar horário pelo WhatsApp"
+        title="Agendar pelo WhatsApp"
+        class="fixed bottom-6 right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-whatsapp-500 hover:bg-whatsapp-600 text-white flex items-center justify-center shadow-2xl animate-pulse-soft transition-colors"
+    >
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+        </svg>
+    </a>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>
